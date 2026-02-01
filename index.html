@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KnowMed Space | Medical Education</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo">KnowMed Space</div>
+            
+            <nav class="desktop-nav">
+                <a href="#" onclick="goHome()">Home</a>
+                <div class="dropdown">
+                    <a href="#">Years <i class="fas fa-caret-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="selectYear(1)">First Year</a>
+                        <a href="#" class="disabled">Second Year (Soon)</a>
+                        <a href="#" class="disabled">Third Year (Soon)</a>
+                    </div>
+                </div>
+                <a href="mailto:halim.medecine@gmail.com">Contact</a>
+            </nav>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="mobile-nav" id="mobileNav">
+            <a href="#" onclick="goHome()">Home</a>
+            <a href="#" onclick="selectYear(1)">First Year</a>
+            <a href="#" class="disabled">Second Year (Soon)</a>
+            <a href="#" class="disabled">Third Year (Soon)</a>
+            <a href="mailto:halim.medecine@gmail.com">Contact</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="hero" class="active-section">
+            <div class="hero-content">
+                <h1>Hello Doctor, welcome to your <span class="highlight">KnowMed Space</span></h1>
+                <p>Where Future Doctors Build Strong Foundations</p>
+                
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="selectYear(1)">First Year</button>
+                    <button class="btn-secondary disabled">Second Year (Soon)</button>
+                    <button class="btn-secondary disabled">Third Year (Soon)</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="semesters" class="hidden">
+            <div class="section-header">
+                <button class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Back</button>
+                <h2>Select Semester</h2>
+            </div>
+            <div class="grid-2">
+                <div class="card action-card" onclick="selectSemester(1)">
+                    <h3>Semester 1</h3>
+                    <p>Foundational Modules</p>
+                </div>
+                <div class="card action-card" onclick="selectSemester(2)">
+                    <h3>Semester 2</h3>
+                    <p>Advanced Modules & SSH</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard" class="hidden">
+            <div class="section-header">
+                <button class="back-btn" onclick="showSection('semesters')"><i class="fas fa-arrow-left"></i> Back</button>
+                <h2 id="dashboard-title">Semester Dashboard</h2>
+            </div>
+            <div class="grid-3">
+                <div class="card action-card" onclick="selectCategory('pdf')">
+                    <i class="fas fa-file-pdf icon-large"></i>
+                    <h3>Lessons PDF</h3>
+                </div>
+                <div class="card action-card" onclick="selectCategory('explain')">
+                    <i class="fas fa-chalkboard-teacher icon-large"></i>
+                    <h3>Lessons Explaining</h3>
+                </div>
+                <div class="card action-card" onclick="selectCategory('summary')">
+                    <i class="fas fa-highlighter icon-large"></i>
+                    <h3>Summaries</h3>
+                </div>
+                <div class="card action-card" onclick="selectCategory('exams')">
+                    <i class="fas fa-graduation-cap icon-large"></i>
+                    <h3>Past Exams</h3>
+                </div>
+                <div class="card action-card" onclick="selectCategory('tests')">
+                    <i class="fas fa-laptop-medical icon-large"></i>
+                    <h3>Online Tests</h3>
+                </div>
+                <div class="card action-card" onclick="openToDo()">
+                    <i class="fas fa-list-check icon-large"></i>
+                    <h3>To-Do List</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="subjects" class="hidden">
+            <div class="section-header">
+                <button class="back-btn" onclick="showSection('dashboard')"><i class="fas fa-arrow-left"></i> Back</button>
+                <h2 id="subjects-title">Select Subject</h2>
+            </div>
+            <div id="subjects-grid" class="grid-3">
+                </div>
+        </section>
+
+        <section id="sub-content" class="hidden">
+            <div class="section-header">
+                <button class="back-btn" onclick="showSection('subjects')"><i class="fas fa-arrow-left"></i> Back</button>
+                <h2 id="sub-content-title">Details</h2>
+            </div>
+            <div id="sub-content-grid" class="list-layout">
+                </div>
+        </section>
+
+        <section id="todo-section" class="hidden">
+            <div class="section-header">
+                <button class="back-btn" onclick="showSection('dashboard')"><i class="fas fa-arrow-left"></i> Back</button>
+                <h2 id="todo-title">To-Do List</h2>
+            </div>
+            <div class="todo-container card">
+                <div class="input-group">
+                    <input type="text" id="todo-input" placeholder="Add a new task...">
+                    <button class="btn-primary" onclick="addTodo()">Add</button>
+                </div>
+                <ul id="todo-list">
+                    </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 KnowMed Space. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
